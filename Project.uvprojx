@@ -725,6 +725,16 @@
               <FilePath>.\Hardware\PWM.h</FilePath>
             </File>
             <File>
+              <FileName>Motor.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\Hardware\Motor.c</FilePath>
+            </File>
+            <File>
+              <FileName>Motor.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>.\Hardware\Motor.h</FilePath>
+            </File>
+            <File>
               <FileName>openmv.c</FileName>
               <FileType>1</FileType>
               <FilePath>.\Hardware\openmv.c</FilePath>
@@ -748,6 +758,16 @@
               <FileName>NRF24L01_Define.h</FileName>
               <FileType>5</FileType>
               <FilePath>.\Hardware\NRF24L01_Define.h</FilePath>
+            </File>
+            <File>
+              <FileName>Servo.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\Hardware\Servo.c</FilePath>
+            </File>
+            <File>
+              <FileName>Servo.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>.\Hardware\Servo.h</FilePath>
             </File>
             <File>
               <FileName>HCSR04.c</FileName>
@@ -778,16 +798,6 @@
               <FileName>elrs.h</FileName>
               <FileType>5</FileType>
               <FilePath>.\Hardware\elrs.h</FilePath>
-            </File>
-            <File>
-              <FileName>Motor.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>.\Hardware\Motor.c</FilePath>
-            </File>
-            <File>
-              <FileName>Motor.h</FileName>
-              <FileType>5</FileType>
-              <FilePath>.\Hardware\Motor.h</FilePath>
             </File>
           </Files>
         </Group>

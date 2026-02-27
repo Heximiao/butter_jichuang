@@ -1,7 +1,8 @@
-#ifndef __SERVO_H
-#define __SERVO_H
+#ifndef __MOTOR_H
+#define __MOTOR_H
 
-void Servo_Init(void);
-void Motor_SetSpeed(int16_t speed);
+void Motor_Init(void);
+void Motor_A_SetSpeed(int8_t Speed);
+void Motor_B_SetSpeed(int8_t Speed);
 
 #endif

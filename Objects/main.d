@@ -30,8 +30,9 @@
 .\objects\main.o: .\Library\misc.h
 .\objects\main.o: .\System\Delay.h
 .\objects\main.o: .\Hardware\OLED.h
-.\objects\main.o: .\Hardware\Key.h
 .\objects\main.o: .\Hardware\Motor.h
+.\objects\main.o: .\Hardware\Key.h
+.\objects\main.o: .\Hardware\Servo.h
 .\objects\main.o: .\Hardware\HCSR04.h
 .\objects\main.o: .\Hardware\Buzzer.h
 .\objects\main.o: .\Hardware\elrs.h

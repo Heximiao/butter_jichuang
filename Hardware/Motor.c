@@ -2,33 +2,59 @@
 #include "PWM.h"
 
 /**
-  * 函    数：舵机初始化
+  * 函    数：直流电机初始化
   * 参    数：无
   * 返 回 值：无
   */
-void Servo_Init(void)
+void Motor_Init(void)
 {
-	PWM_Init();									//初始化舵机的底层PWM
+	/*开启时钟*/
+	RCC_APB2PeriphClockCmd(RCC_APB2Periph_GPIOA, ENABLE);		//开启GPIOA的时钟
+	
+	GPIO_InitTypeDef GPIO_InitStructure;
+	GPIO_InitStructure.GPIO_Mode = GPIO_Mode_Out_PP;
+	GPIO_InitStructure.GPIO_Pin = GPIO_Pin_4 | GPIO_Pin_5|GPIO_Pin_6 | GPIO_Pin_7;
+	GPIO_InitStructure.GPIO_Speed = GPIO_Speed_50MHz;
+	GPIO_Init(GPIOA, &GPIO_InitStructure);						//将PA4和PA5引脚初始化为推挽输出
+	//GPIO_PinRemapConfig(GPIO_Remap_SWJ_Disable, ENABLE); // 禁用 JTAG 和 SWD
+	GPIO_PinRemapConfig(GPIO_Remap_SWJ_JTAGDisable, ENABLE); // 仅禁用 JTAG，保留 SWD
+
+	
+	PWM_Init();													//初始化直流电机的底层PWM
 }
 
 /**
-  * 函    数：舵机设置角度
-  * 参    数：Angle 要设置的舵机角度，范围：0~180
+  * 函    数：直流电机设置速度
+  * 参    数：Speed 要设置的速度，范围：-100~100
   * 返 回 值：无
   */
-// 速度范围建议：-100 到 100
-void Motor_SetSpeed(int16_t speed)
+void Motor_A_SetSpeed(int8_t Speed)
 {
-    if (speed >= 0) // 正转
-    {
-        // IN1 (PA6) 给 PWM，IN2 (PA1) 给 0
-        TIM_SetCompare1(TIM3, speed); 
-        TIM_SetCompare2(TIM2, 0);
-    }
-    else // 反转
-    {
-        // IN1 (PA6) 给 0，IN2 (PA1) 给 PWM
-        TIM_SetCompare1(TIM3, 0);
-        TIM_SetCompare2(TIM2, -speed);
-    }
+	if (Speed >= 0)							//如果设置正转的速度值
+	{
+		GPIO_SetBits(GPIOA, GPIO_Pin_4);	//PA4置高电平
+		GPIO_ResetBits(GPIOA, GPIO_Pin_5);	//PA5置低电平，设置方向为正转
+		PWM_SetCompareA(Speed);				//PWM设置为速度值
+	}
+	else									//否则，即设置反转的速度值
+	{
+		GPIO_ResetBits(GPIOA, GPIO_Pin_4);	//PA4置低电平
+		GPIO_SetBits(GPIOA, GPIO_Pin_5);	//PA5置高电平，设置方向为反转
+		PWM_SetCompareA(-Speed);	//PWM设置为负的速度值，因为此时速度值为负数，而PWM只能给正数
+	}
+}
+void Motor_B_SetSpeed(int8_t Speed)
+{
+	if (Speed >= 0)							//如果设置正转的速度值
+	{
+		GPIO_SetBits(GPIOA, GPIO_Pin_6);	//PA6置高电平
+		GPIO_ResetBits(GPIOA, GPIO_Pin_7);	//PA7置低电平，设置方向为正转
+		PWM_SetCompareB(Speed);			//PWM设置为速度值
+	}
+	else									//否则，即设置反转的速度值
+	{
+		GPIO_ResetBits(GPIOA, GPIO_Pin_6);	//PA6置低电平
+		GPIO_SetBits(GPIOA, GPIO_Pin_7);	//PA7置高电平，设置方向为反转
+		PWM_SetCompareB(-Speed);			//PWM设置为负的速度值，因为此时速度值为负数，而PWM只能给正数
+	}
 }
